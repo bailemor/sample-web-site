@@ -3,7 +3,21 @@
 // before that, and "Decline" keeps it off. The choice is kept in this browser
 // for 12 months, then the banner asks again. "Cookie settings" in the footer
 // reopens the banner at any time.
-// Cloudflare Web Analytics is cookieless and is not controlled here.
+// Cloudflare Web Analytics is cookieless, so it is not part of the consent
+// choice. It loads for every visitor on bailemor.ca once a token is set.
+(function () {
+  var config = window.BM_ANALYTICS || {};
+  var token = String(config.cloudflareToken || '').trim();
+  var host = location.hostname;
+  if (!/^[A-Za-z0-9]{16,64}$/.test(token)) return;
+  if (host !== 'bailemor.ca' && host.slice(-12) !== '.bailemor.ca') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
+  document.head.appendChild(s);
+})();
+
 (function () {
   var config = window.BM_ANALYTICS || {};
   var partnerId = String(config.linkedinPartnerId || '').trim();

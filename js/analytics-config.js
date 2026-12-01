@@ -4,8 +4,11 @@
 // between the quotes, for example "1234567". Digits only.
 // While it is empty, the LinkedIn tag never loads and no cookie banner shows.
 //
-// Cloudflare Web Analytics needs nothing here. It is switched on in the
-// Cloudflare dashboard, which adds its script to every page on the next deploy.
+// Cloudflare Web Analytics: paste the site token from the Cloudflare dashboard
+// (Web Analytics > your site > Manage site > the token="..." value in the
+// JS snippet) between the quotes. While it is empty, nothing loads.
+// It runs only on bailemor.ca, so test copies elsewhere are not counted.
 window.BM_ANALYTICS = {
-  linkedinPartnerId: ""
+  linkedinPartnerId: "",
+  cloudflareToken: ""
 };
