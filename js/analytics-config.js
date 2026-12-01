@@ -10,5 +10,5 @@
 // It runs only on bailemor.ca, so test copies elsewhere are not counted.
 window.BM_ANALYTICS = {
   linkedinPartnerId: "",
-  cloudflareToken: ""
+  cloudflareToken: "d04c28d0e55b4ac09d4edac383faf544"
 };

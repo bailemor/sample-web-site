@@ -12,7 +12,7 @@
   if (!/^[A-Za-z0-9]{16,64}$/.test(token)) return;
   if (host !== 'bailemor.ca' && host.slice(-12) !== '.bailemor.ca') return;
   var s = document.createElement('script');
-  s.defer = true;
+  s.type = 'module';
   s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
   document.head.appendChild(s);
