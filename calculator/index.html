@@ -132,7 +132,7 @@ details p,details li{color:var(--muted);font-size:.88rem}
 <p>Type a resident population of 25,960. At 0.5 the benchmark is 12,980 sq. ft. The example program gives 17,920 gross. That is about 4,900 sq. ft. above the benchmark, or about 38 percent. So the example program is larger than the 0.5 benchmark space.</p>
 <h3>Cautions</h3>
 <ul>
-<li>The 0.7 ratio is a planning benchmark and the 0.5 ratio is a comparative floor test. They are not board-approved standards.</li>
+<li>The 0.7 ratio is a planning benchmark and the 0.5 ratio is a comparative floor test. They are planning tests. Check which ratio your own board has adopted.</li>
 <li>The benchmark is a test, not a finding that a branch is or is not needed.</li>
 <li>The page opens with example inputs. Press "Clear all" to start from blank.</li>
 <li>The formulas are in "How it works" at the bottom of the page.</li>
@@ -179,7 +179,7 @@ details p,details li{color:var(--muted);font-size:.88rem}
     <div><label for="pnon">Nonresident service population</label><input type="number" min="0" id="pnon" data-k="pnon"></div>
   </div>
   <div class="info" id="popsrc"></div>
-  <p class="hint">The 0.7 ratio is a planning benchmark and the 0.5 ratio is a comparative floor test. They are not board-approved standards. As in the Excel workbook, design population does not feed the Wisconsin space calculation.</p>
+  <p class="hint">The 0.7 ratio is a planning benchmark and the 0.5 ratio is a comparative floor test. They are planning tests. Check which ratio your own board has adopted. As in the Excel workbook, design population does not feed the Wisconsin space calculation.</p>
 </div>
 
 <div class="card">
@@ -257,7 +257,7 @@ details p,details li{color:var(--muted);font-size:.88rem}
 </div>
 
 <div class="card">
-  <div class="step"><h2>Benchmark check</h2><span class="tag">Not board approved</span></div>
+  <div class="step"><h2>Benchmark check</h2><span class="tag">Planning test</span></div>
   <p class="hint">The benchmark is a planning test: 0.7 sq. ft. per resident (planning benchmark) or 0.5 (comparative floor test). The benchmark is applied to gross, so compare it with the Wisconsin gross area.</p>
   <div id="bench"></div>
 </div>
@@ -557,7 +557,7 @@ async function savePdf(){
   const typed=S.psrc==='typed';
   const prow=[['Population source',typed?'Typed by the user':POP[S.psrc].name]];
   if(!typed){prow.push(['Growth scenario',S.scen==='delay'?'Five-year delay (forecast growth five years later)':'Forecast timing']);prow.push(['Year',S.year])}
-  prow.push(['Resident population',f0(resPop(S))],['Planning benchmark',S.ratio+' sq. ft. per resident ('+(String(S.ratio)==='0.5'?'comparative floor test':'planning benchmark')+', not board approved)']);
+  prow.push(['Resident population',f0(resPop(S))],['Planning benchmark',S.ratio+' sq. ft. per resident ('+(String(S.ratio)==='0.5'?'comparative floor test':'planning benchmark')+')']);
   table(prow,[190,334]);
   if(!typed)text(document.getElementById('popsrc').textContent,8.5,'normal',SLATE);
   // wisconsin result
@@ -570,7 +570,7 @@ async function savePdf(){
   if(bt.length){const first=bt.filter((r,i)=>r.length===2);table(first,[424,100],{header:true,from:1});
     const yr=bt.filter(r=>r.length===4);if(yr.length){text(document.querySelector('#bench p.hint').textContent,9,'normal',SLATE);table(yr,[100,141,141,142],{header:true,from:1})}}
   else text(document.getElementById('bench').textContent,9);
-  text('The 0.7 ratio is a planning benchmark and the 0.5 ratio is a comparative floor test. They are not board-approved standards. Results come only from the inputs entered. The "Gross less nonassignable" line is this calculator\'s own arithmetic. The Outline does not define an assignable or net total. Confirm what your library\'s net figure includes.',8.5,'normal',SLATE);
+  text('The 0.7 ratio is a planning benchmark and the 0.5 ratio is a comparative floor test. They are planning tests. Check which ratio your own board has adopted. Results come only from the inputs entered. The "Gross less nonassignable" line is this calculator\'s own arithmetic. The Outline does not define an assignable or net total. Confirm what your library\'s net figure includes.',8.5,'normal',SLATE);
   // levels
   heading('All three levels side by side',110);
   table(rowsOf('#cmp'),[104,105,105,105,105],{header:true,from:1});
