@@ -1,0 +1,16 @@
+# Baile Mór website: send every visitor and search engine to one address,
+# https://bailemor.ca/ (no www), so Google stops indexing duplicates.
+# Added December 2026. Keep this block at the top of the file.
+
+RewriteEngine On
+
+# 1. http:// or www. -> https://bailemor.ca/ (same page), permanent (301).
+#    /.well-known/ is left alone so the free SSL certificate can renew.
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://bailemor.ca%{REQUEST_URI} [L,R=301]
+
+# 2. /index.html -> / and /calculator/index.html -> /calculator/
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ https://bailemor.ca/$1 [L,R=301,NC]
